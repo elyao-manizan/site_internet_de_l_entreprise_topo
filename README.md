@@ -147,26 +147,26 @@ Puis ouvrez <http://localhost:8000>.
 
 ---
 
-## 7. Mise en ligne
+## 7. Mise en ligne (automatique, chez OVH)
 
-### Option A — GitHub Pages (gratuit)
+Le site est hébergé chez OVH (`www.geoaxe.fr`, dossier `www`). La mise en
+ligne est automatique grâce à `.github/workflows/deploy.yml` :
 
-1. Poussez le dépôt sur GitHub.
-2. Réglages du dépôt → **Pages** → source : branche principale, dossier `/`.
-3. Le site est publié sur `https://<compte>.github.io/<dépôt>/`.
+1. Une modification est préparée sur une branche, puis proposée dans une
+   **pull request** vers `main`.
+2. Vous vérifiez la pull request, puis cliquez sur **Merge pull request**.
+3. GitHub envoie aussitôt les fichiers chez OVH en SFTP (onglet **Actions**,
+   workflow « Mise en ligne OVH »). Le site est à jour en 1 à 2 minutes.
 
-### Option B — Netlify (gratuit, nom de domaine plus simple)
+Le mot de passe FTP est stocké dans le secret GitHub `FTP_PASSWORD`
+(Settings → Secrets and variables → Actions), jamais dans le code.
+Si vous changez ce mot de passe chez OVH, mettez aussi le secret à jour.
 
-1. Glissez-déposez le dossier sur <https://app.netlify.com/drop>,
-   ou connectez le dépôt GitHub pour un déploiement à chaque `git push`.
+Pour relancer une mise en ligne sans modification : onglet **Actions** →
+« Mise en ligne OVH » → **Run workflow**.
 
-Dans les deux cas, pensez ensuite à :
-
-- remplacer `https://www.geoaxe.fr` par l'adresse réelle dans `robots.txt` et
-  `sitemap.xml` ;
-- compléter le nom de l'hébergeur dans `mentions-legales.html` ;
-- faire un envoi de test du formulaire (voir § 3) ;
-- déclarer le site dans la Search Console de Google.
+Les fichiers supprimés du dépôt ne sont pas supprimés du serveur : pour
+retirer une page, supprimez-la aussi avec FileZilla.
 
 ---
 
