@@ -12,11 +12,11 @@ Quatre actions, dans l'ordre de priorité :
 | # | Action | Où | Temps |
 |---|---|---|---|
 | 1 | Déposer **les photos restantes** (liste dans `assets/images/README.md`) | `assets/images/` | variable |
-| 2 | Remplacer **les projets d'exemple** par vos vraies références (voir § 4) | `references.html`, `index.html` | 30 min |
+| 2 | Ajouter de nouvelles missions (voir § 4) | `experiences.html` | 30 min |
 | 3 | Compléter **les mentions légales** (assurance RC pro, TVA, hébergeur) | `mentions-legales.html` | 5 min |
 
 Déjà en place : le logo, la photo d'accueil, l'image de partage, le formulaire
-relié à Formspree et l'adresse du siège (Sevran, 93).
+traité par `contact.php` (OVH) et l'adresse du siège (Sevran, 93).
 
 ### Le logo
 
@@ -50,7 +50,7 @@ sans perte visible.
 ├── index.html                # Accueil
 ├── domaines-activite.html    # Les 6 domaines, avec sommaire latéral
 ├── savoir-faire.html         # Les 4 familles de compétences (accordéons)
-├── references.html           # Portfolio filtrable + exemples de livrables
+├── experiences.html          # Missions réalisées (expériences terrain)
 ├── contact.html              # Formulaire, coordonnées, FAQ, newsletter
 ├── mentions-legales.html
 ├── confidentialite.html      # Politique de confidentialité (RGPD)
@@ -72,9 +72,9 @@ un lien de menu, pensez à le faire dans les 7 fichiers HTML.
 ## 3. Le formulaire de contact
 
 Le formulaire de devis et le formulaire newsletter envoient tous les deux vers
-l'endpoint Formspree `https://formspree.io/f/mgavaoba`
-(compte `geoaxe2@gmail.com`). Les deux se distinguent dans la boîte mail grâce
-au champ caché `_subject` :
+le script `contact.php` (à la racine du site), qui utilise la fonction `mail()`
+de l'hébergement OVH pour transmettre le message à `contact@geoaxe.fr`.
+Les deux se distinguent dans la boîte mail grâce au champ caché `_subject` :
 
 - « Demande de devis — site GéoAxe »
 - « Inscription newsletter — site GéoAxe »
@@ -82,44 +82,42 @@ au champ caché `_subject` :
 ### Comment ça marche
 
 L'envoi se fait en arrière-plan (AJAX, `js/script.js` § 8) : le visiteur reste
-sur la page et voit un message de confirmation. Aucune bibliothèque externe
-n'est chargée — c'est un simple `fetch()`, ce qui garde le site léger.
+sur la page et voit un message de confirmation. Le bouton « Répondre » de votre
+messagerie répond directement au visiteur.
 
-Le code gère déjà : la validation des champs, le bouton désactivé pendant
-l'envoi, les messages de succès et d'erreur, et un champ piège anti-robots
-(`_gotcha`).
+`contact.php` gère : la vérification de l'adresse e-mail, la protection contre
+l'injection d'en-têtes, un champ piège anti-robots (`_gotcha`) et une limite de
+5 envois par heure et par adresse IP.
 
 ### Après la mise en ligne
 
 1. Faites un envoi de test depuis le site en ligne.
-2. Formspree envoie un e-mail de confirmation à `geoaxe2@gmail.com` lors du
-   tout premier message : **il faut cliquer sur le lien de confirmation**,
-   sinon les messages suivants ne sont pas transmis.
-3. Le plan gratuit accepte 50 messages par mois. Au-delà, Formspree prévient
-   par e-mail.
+2. Si rien n'arrive, regardez le dossier « Spam » de `contact@geoaxe.fr`.
+
+Le PHP ne fonctionne pas en ouvrant les fichiers en local : le formulaire ne se
+teste que sur le site en ligne.
 
 ### Changer l'adresse de réception
 
-Elle se règle dans le tableau de bord Formspree, pas dans le code.
-Pour changer d'endpoint, remplacez `mgavaoba` aux deux endroits de
-`contact.html`.
+Modifiez la constante `DESTINATAIRE` en haut de `contact.php` (l'adresse doit
+appartenir au domaine geoaxe.fr pour qu'OVH accepte l'envoi).
 
 ---
 
-## 4. Ajouter ou modifier un projet (page Références)
+## 4. Ajouter une mission (page Expériences)
 
-Dans `references.html`, dupliquez un bloc `<article class="project-card">` puis :
+Dans `experiences.html`, chaque mission est une `<section>` complète
+(photo principale, texte, liste matériel / logiciels / livrables, puis
+3 photos en galerie). Pour en ajouter une :
 
-- renseignez `data-category` avec **une seule** de ces valeurs :
-  `topographie`, `batiment`, `travaux-publics`, `vrd`, `controle`, `geomatique` ;
-- remplacez le titre, l'année, la description et les étiquettes ;
-- déposez la photo dans `assets/images/` et corrigez le chemin de l'image.
+- dupliquez une section « MISSION » ;
+- alternez `section` et `section section-surface`, et ajoutez `is-reverse`
+  sur une mission sur deux pour placer la photo de l'autre côté ;
+- déposez les photos dans `assets/images/` (préfixe `exp-`, 1400 px de large
+  maximum) et corrigez les chemins.
 
-Le filtre par secteur et le bouton « Voir plus » se mettent à jour tout seuls
-(6 projets affichés, puis 6 de plus à chaque clic).
-
-Les textes entre crochets — `[Ville]`, `[Contexte : …]`, `[Année]` — sont des
-emplacements à remplacer par vos vraies informations avant publication.
+Les missions réalisées sous GéoAxe pourront ensuite être distinguées des
+expériences antérieures (salarié / indépendant).
 
 ---
 
@@ -149,26 +147,26 @@ Puis ouvrez <http://localhost:8000>.
 
 ---
 
-## 7. Mise en ligne
+## 7. Mise en ligne (automatique, chez OVH)
 
-### Option A — GitHub Pages (gratuit)
+Le site est hébergé chez OVH (`www.geoaxe.fr`, dossier `www`). La mise en
+ligne est automatique grâce à `.github/workflows/deploy.yml` :
 
-1. Poussez le dépôt sur GitHub.
-2. Réglages du dépôt → **Pages** → source : branche principale, dossier `/`.
-3. Le site est publié sur `https://<compte>.github.io/<dépôt>/`.
+1. Une modification est préparée sur une branche, puis proposée dans une
+   **pull request** vers `main`.
+2. Vous vérifiez la pull request, puis cliquez sur **Merge pull request**.
+3. GitHub envoie aussitôt les fichiers chez OVH en SFTP (onglet **Actions**,
+   workflow « Mise en ligne OVH »). Le site est à jour en 1 à 2 minutes.
 
-### Option B — Netlify (gratuit, nom de domaine plus simple)
+Le mot de passe FTP est stocké dans le secret GitHub `FTP_PASSWORD`
+(Settings → Secrets and variables → Actions), jamais dans le code.
+Si vous changez ce mot de passe chez OVH, mettez aussi le secret à jour.
 
-1. Glissez-déposez le dossier sur <https://app.netlify.com/drop>,
-   ou connectez le dépôt GitHub pour un déploiement à chaque `git push`.
+Pour relancer une mise en ligne sans modification : onglet **Actions** →
+« Mise en ligne OVH » → **Run workflow**.
 
-Dans les deux cas, pensez ensuite à :
-
-- remplacer `https://www.geoaxe.fr` par l'adresse réelle dans `robots.txt` et
-  `sitemap.xml` ;
-- compléter le nom de l'hébergeur dans `mentions-legales.html` ;
-- confirmer le premier message Formspree reçu (voir § 3) ;
-- déclarer le site dans la Search Console de Google.
+Les fichiers supprimés du dépôt ne sont pas supprimés du serveur : pour
+retirer une page, supprimez-la aussi avec FileZilla.
 
 ---
 

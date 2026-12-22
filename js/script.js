@@ -8,7 +8,7 @@
    5. Sommaire actif (page Domaines d'activité)
    6. Filtres du portfolio + bouton « Voir plus »
    7. Emplacements photo : détection des images manquantes
-   8. Formulaire de contact (envoi Formspree)
+   8. Formulaire de contact (envoi via contact.php)
    9. Année automatique dans le pied de page
    ========================================================= */
 (function () {
@@ -231,9 +231,9 @@
 
   /* -------------------------------------------------------
      8. Formulaire de contact
-     Envoi AJAX vers Formspree (voir data-endpoint sur le <form>).
-     Tant que l'identifiant n'est pas renseigné, on bascule
-     automatiquement sur l'ouverture du logiciel de messagerie.
+     Envoi AJAX vers contact.php (attribut action du <form>).
+     Sans action renseignée, on bascule sur l'ouverture
+     du logiciel de messagerie.
      ------------------------------------------------------- */
   $$('form[data-contact-form]').forEach(function (form) {
     var status = $('.form-status', form);
@@ -254,15 +254,15 @@
 
       var data = new FormData(form);
 
-      // Secours : ouverture du logiciel de messagerie si Formspree
-      // n'est pas encore configuré.
+      // Secours : ouverture du logiciel de messagerie si aucun
+      // script d'envoi n'est configuré.
       if (notConfigured) {
         var lines = [];
         data.forEach(function (value, key) {
           if (key.charAt(0) === '_' || key === 'rgpd') return;
           lines.push(key + ' : ' + value);
         });
-        var mail = form.dataset.fallbackEmail || 'geoaxe2@gmail.com';
+        var mail = form.dataset.fallbackEmail || 'contact@geoaxe.fr';
         window.location.href = 'mailto:' + mail +
           '?subject=' + encodeURIComponent('Demande de devis — site GéoAxe') +
           '&body=' + encodeURIComponent(lines.join('\n'));
@@ -284,7 +284,7 @@
           }
         })
         .catch(function () {
-          show('error', 'L\'envoi a échoué. Écrivez-moi directement à geoaxe2@gmail.com ou appelez le 07 48 33 70 41.');
+          show('error', 'L\'envoi a échoué. Écrivez-moi directement à contact@geoaxe.fr ou appelez le 07 48 33 70 41.');
         })
         .then(function () {
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.dataset.label || 'Envoyer ma demande'; }
