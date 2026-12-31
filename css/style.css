@@ -720,6 +720,31 @@ strong { font-weight: 600; color: var(--navy-900); }
 .split.is-reverse .split-media { order: 2; }
 .split.is-top { align-items: start; }
 
+/* Missions (page Expériences) */
+.case-stats { background: var(--white); border-bottom: 1px solid var(--line); }
+.case-stats .stat strong { white-space: nowrap; }
+.case h2 { font-size: clamp(1.6rem, 2.9vw, 2.3rem); margin-bottom: 14px; }
+.case-place { display: flex; align-items: flex-start; gap: 8px; color: var(--muted); margin-bottom: 22px; }
+.case-place .icon { flex: none; width: 19px; height: 19px; margin-top: 4px; color: var(--accent); }
+.case-figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 22px; }
+.case-figure strong {
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+  color: var(--accent);
+}
+.case-figure span { font-weight: 500; color: var(--navy-900); }
+.case-steps { display: grid; gap: 18px; margin: 0 0 22px; padding-left: 20px; border-left: 3px solid var(--accent); }
+.case-steps dt { font-family: var(--font-title); font-weight: 600; color: var(--navy-900); margin-bottom: 3px; }
+.case-steps dd { margin: 0; color: var(--muted); }
+.case-tech { font-size: .88rem; color: var(--muted); padding-top: 16px; border-top: 1px solid var(--line); margin-bottom: 22px; }
+.case-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.case-thumbs figure { margin: 0; }
+.case-thumbs .media { border-radius: var(--radius-sm); }
+.case-thumbs figcaption { margin-top: 8px; font-size: .84rem; line-height: 1.4; color: var(--muted); }
+
 /* Bandeau CTA devis */
 .cta-band {
   position: relative;
@@ -1253,6 +1278,9 @@ strong { font-weight: 600; color: var(--navy-900); }
   .form-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .hero { min-height: auto; }
+  .case-stats .stats { gap: 12px; }
+  .case-stats .stat { padding-left: 10px; padding-right: 10px; }
+  .case-stats .stat strong { font-size: 1.5rem; }
   .hero-proof { gap: 24px; }
   .hero-proof div { flex: 1 1 40%; }
   .btn { width: 100%; }
